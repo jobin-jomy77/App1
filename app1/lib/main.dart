@@ -32,14 +32,12 @@ class _LoginPageState extends State<LoginPage> {
 
   bool loading = false;
 
-  // SHOW MESSAGE
   void message(String msg) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(msg)),
     );
   }
 
-  // EMAIL LOGIN
   Future<void> login() async {
     try {
       setState(() => loading = true);
@@ -58,7 +56,6 @@ class _LoginPageState extends State<LoginPage> {
     if (mounted) setState(() => loading = false);
   }
 
-  // GOOGLE LOGIN
   Future<void> googleLogin() async {
     try {
       setState(() => loading = true);
@@ -93,7 +90,6 @@ class _LoginPageState extends State<LoginPage> {
     if (mounted) setState(() => loading = false);
   }
 
-  // SIGN UP
   Future<void> signup() async {
     try {
       setState(() => loading = true);
@@ -114,7 +110,6 @@ class _LoginPageState extends State<LoginPage> {
     if (mounted) setState(() => loading = false);
   }
 
-  // OPEN HOME PAGE
   void openHome() {
     Navigator.pushReplacement(
       context,
@@ -131,7 +126,6 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  // LOGIN UI
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -206,8 +200,6 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 }
-
-// HOME PAGE
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
