@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "42628532615",
+    "project_id": "loginsignup-5e6e4",
+    "storage_bucket": "loginsignup-5e6e4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:42628532615:android:00076804f8c85fd24cab22",
+        "android_client_info": {
+          "package_name": "com.example.app1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACCkrWT39joaY92M6jVGq8Q7bZDDojd-Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
