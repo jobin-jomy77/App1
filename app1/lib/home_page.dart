@@ -2,11 +2,37 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'services/auth_service.dart';
 import 'login_page.dart';
+import 'dart:math';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final Random random = Random();
+  List<int> numbers = [];
+  int? selectedNumber;
+
+  void generateNumber(){
+    if(numbers.length==12){
+      numbers.clear();
+    }
+    int num;
+    do{
+      num = random.nextInt(100)+1;
+      }while(numbers.contains(num));
+    numbers.add(num);
+
+    setState(() {
+      selectedNumber = num;
+    });
+  }
+
+  @override
+
   Widget build(BuildContext context) {
 
     final user = FirebaseAuth.instance.currentUser;
@@ -34,11 +60,25 @@ class HomePage extends StatelessWidget {
               style: const TextStyle(fontSize: 25),
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: 25),
 
             Text(user?.email ?? ""),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: 30),
+
+            Text(
+              selectedNumber?.toString() ?? '',
+              style: const TextStyle(
+                fontSize: 50,
+                fontWeight: FontWeight.bold,
+                color: Colors.blue,
+  ),
+),
+
+            ElevatedButton(
+              onPressed: generateNumber,
+              child: const Text("Generate Number"),
+            ),
 
             ElevatedButton(
               onPressed: () async {
