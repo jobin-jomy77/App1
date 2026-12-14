@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'services/auth_service.dart';
 import 'home_page.dart';
@@ -162,7 +161,6 @@ class _LoginPageState extends State<LoginPage> {
 
               const Divider(),
 
-              // Google Login
               ElevatedButton.icon(
                 onPressed: loading ? null : googleLogin,
                 icon: const Icon(Icons.g_mobiledata),
@@ -171,7 +169,6 @@ class _LoginPageState extends State<LoginPage> {
 
               const SizedBox(height: 10),
 
-              // Facebook Login
               ElevatedButton.icon(
                 onPressed: loading ? null : facebookLogin,
                 icon: const Icon(
