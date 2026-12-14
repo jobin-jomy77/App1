@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter/foundation.dart';
 
 class AuthService {
@@ -40,11 +41,41 @@ class AuthService {
     }
   }
 
+  Future<void> facebookLogin() async {
+
+    final LoginResult result =
+        await FacebookAuth.instance.login();
+
+    if (result.status == LoginStatus.success) {
+
+      final accessToken = result.accessToken!;
+
+      final OAuthCredential credential =
+          FacebookAuthProvider.credential(
+        accessToken.tokenString,
+      );
+
+      await auth.signInWithCredential(credential);
+
+    } else if (result.status == LoginStatus.cancelled) {
+
+      throw Exception('Facebook login cancelled');
+
+    } else {
+
+      throw Exception(
+        result.message ?? 'Facebook login failed',
+      );
+    }
+  }
+
   Future<void> logout() async {
 
     if (!kIsWeb) {
       await GoogleSignIn.instance.signOut();
     }
+
+    await FacebookAuth.instance.logOut();
 
     await auth.signOut();
   }

@@ -16,20 +16,23 @@ class _HomePageState extends State<HomePage> {
   List<int> numbers = [];
   int? selectedNumber;
 
-  void generateNumber(){
-    if(numbers.length==12){
-      numbers.clear();
-    }
-    int num;
-    do{
-      num = random.nextInt(100)+1;
-      }while(numbers.contains(num));
-    numbers.add(num);
+  void generateNumber() {
+  int num;
 
-    setState(() {
-      selectedNumber = num;
-    });
-  }
+  do {
+    num = random.nextInt(100) + 1;
+  } while (numbers.contains(num));
+
+  setState(() {
+    selectedNumber = num;
+
+    numbers.add(num);
+    
+    if (numbers.length > 12) {
+      numbers.removeAt(0);
+    }
+  });
+}
 
   @override
 

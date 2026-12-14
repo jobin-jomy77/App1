@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'services/auth_service.dart';
 import 'home_page.dart';
@@ -66,6 +67,22 @@ class _LoginPageState extends State<LoginPage> {
 
     } catch (e) {
       message("Google login failed: $e");
+    }
+
+    if (mounted) setState(() => loading = false);
+  }
+
+  // Facebook Login
+  Future<void> facebookLogin() async {
+    try {
+      setState(() => loading = true);
+
+      await auth.facebookLogin();
+
+      openHome();
+
+    } catch (e) {
+      message("Facebook login failed: $e");
     }
 
     if (mounted) setState(() => loading = false);
@@ -145,10 +162,27 @@ class _LoginPageState extends State<LoginPage> {
 
               const Divider(),
 
+              // Google Login
               ElevatedButton.icon(
                 onPressed: loading ? null : googleLogin,
                 icon: const Icon(Icons.g_mobiledata),
                 label: const Text("Login with Google"),
+              ),
+
+              const SizedBox(height: 10),
+
+              // Facebook Login
+              ElevatedButton.icon(
+                onPressed: loading ? null : facebookLogin,
+                icon: const Icon(
+                  Icons.facebook,
+                  color: Colors.white,
+                ),
+                label: const Text("Login with Facebook"),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue.shade800,
+                  foregroundColor: Colors.white,
+                ),
               ),
 
               if (loading)
