@@ -69,14 +69,18 @@ class AuthService {
     }
   }
 
-  Future<void> logout() async {
-
+  
+Future<void> logout() async {
+  try {
     if (!kIsWeb) {
       await GoogleSignIn.instance.signOut();
     }
 
-    await FacebookAuth.instance.logOut();
-
     await auth.signOut();
+
+  } catch (e) {
+    debugPrint("Logout error: $e");
+    rethrow;
   }
+}
 }

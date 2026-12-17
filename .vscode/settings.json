@@ -1,3 +1,4 @@
 {
-    "cmake.sourceDirectory": "C:/Users/jerry/OneDrive/Desktop/App1/app1/linux"
+    "cmake.sourceDirectory": "C:/Users/jerry/OneDrive/Desktop/App1/app1/linux",
+    "java.configuration.updateBuildConfiguration": "interactive"
 }
